@@ -121,13 +121,13 @@
 
 ### Phase 10: Documentation
 
-- [x] Create ARCHITECTURE.md
+- [x] Create architecture.md
   - [x] Architecture overview
   - [x] Layer descriptions
   - [x] Design patterns
   - [x] Benefits explanation
   - [x] Testing strategy
-- [x] Create MIGRATION_GUIDE.md
+- [x] Create migrationguide.md
   - [x] Before/after examples
   - [x] Repository usage
   - [x] Service usage
@@ -135,7 +135,7 @@
   - [x] Validation examples
   - [x] Type safety examples
   - [x] Common patterns
-- [x] Create REFACTORING_SUMMARY_V2.md
+- [x] Create refactoringsummaryv2.md
   - [x] Goals achieved
   - [x] File structure
   - [x] Technical details
@@ -165,7 +165,7 @@
 ### Phase 12: Testing Preparation
 
 - [x] Create testing infrastructure documentation
-- [x] Document test strategy in ARCHITECTURE.md
+- [x] Document test strategy in architecture.md
 - [x] Identify testable units
   - [x] Repositories (can be mocked)
   - [x] Services (business logic)
@@ -245,9 +245,9 @@ Validation:
 
 Documentation:
 
-- [x] ARCHITECTURE.md complete
-- [x] MIGRATION_GUIDE.md with examples
-- [x] REFACTORING_SUMMARY_V2.md detailed
+- [x] architecture.md complete
+- [x] migrationguide.md with examples
+- [x] refactoringsummaryv2.md detailed
 - [x] README.md updated
 - [x] Inline code comments where needed
 

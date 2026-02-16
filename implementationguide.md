@@ -10,11 +10,11 @@ This guide provides step-by-step instructions for implementing the multi-tenant 
 
 | Document                                                       | Purpose                                |
 | -------------------------------------------------------------- | -------------------------------------- |
-| [MULTI_TENANT_ARCHITECTURE.md](./MULTI_TENANT_ARCHITECTURE.md) | Complete architecture design and ERD   |
-| [PERMISSION_MATRIX.md](./PERMISSION_MATRIX.md)                 | Role-based access control details      |
-| [NAVIGATION_STRUCTURE.md](./NAVIGATION_STRUCTURE.md)           | UX and navigation updates              |
-| [SCALABILITY_NOTES.md](./SCALABILITY_NOTES.md)                 | Performance and scaling considerations |
-| [MIGRATION_STRATEGY.md](./MIGRATION_STRATEGY.md)               | Database migration approach            |
+| [MULTI_TENANT_architecture.md](./MULTI_TENANT_architecture.md) | Complete architecture design and ERD   |
+| [permissionmatrix.md](./permissionmatrix.md)                 | Role-based access control details      |
+| [navigationstructure.md](./navigationstructure.md)           | UX and navigation updates              |
+| [scalabilitynotes.md](./scalabilitynotes.md)                 | Performance and scaling considerations |
+| [migrationstrategy.md](./migrationstrategy.md)               | Database migration approach            |
 
 ---
 

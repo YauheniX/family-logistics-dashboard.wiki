@@ -255,7 +255,7 @@ async loadTrips(userId: string) {
 
 ## Documentation
 
-Created comprehensive documentation in `ERROR_HANDLING.md` covering:
+Created comprehensive documentation in `errorhandling.md` covering:
 
 - Architecture overview
 - Migration guide

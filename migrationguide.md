@@ -390,6 +390,6 @@ const handleSubmit = async () => {
 
 ## Need Help?
 
-- Check `ARCHITECTURE.md` for architecture overview
+- Check `architecture.md` for architecture overview
 - Look at existing feature modules for examples
 - The old code still works - migrate gradually!

@@ -8,7 +8,7 @@ The project documentation has been moved from the lengthy README.md (644 lines) 
 
 ### Wiki Files
 
-1. **[Home.md](wiki/Home.md)** - 195 lines
+1. **[home.md](wiki/home.md)** - 195 lines
    - Quick start guide
    - Project overview
    - Installation instructions
@@ -188,12 +188,12 @@ The new **Developer-Guides.md** consolidates key technical information from the 
 
 **Content Integrated:**
 
-- **ERROR_HANDLING.md** → Developer-Guides.md (Error Handling section)
-- **TOAST_GUIDE.md** → Developer-Guides.md (Toast Notifications section)
-- **USE_ASYNC_HANDLER_GUIDE.md** → Developer-Guides.md (Async Handler section)
-- **MIGRATION_GUIDE.md** → Developer-Guides.md (Migration Guide section)
-- **ARCHITECTURE.md** → Already covered in wiki/Architecture.md
-- **SETUP.md** → Already covered in wiki/Home.md and wiki/Authentication.md
+- **errorhandling.md** → Developer-Guides.md (Error Handling section)
+- **toastguide.md** → Developer-Guides.md (Toast Notifications section)
+- **useasynchandlerguide.md** → Developer-Guides.md (Async Handler section)
+- **migrationguide.md** → Developer-Guides.md (Migration Guide section)
+- **architecture.md** → Already covered in wiki/Architecture.md
+- **setup.md** → Already covered in wiki/home.md and wiki/Authentication.md
 
 **Preserved in  folder:**
 The original detailed documentation files are preserved in the `` folder for:

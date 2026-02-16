@@ -17,12 +17,12 @@ This redesign transforms the Family Planning app from a simple family-based appl
 
 | Document                                                           | Purpose             | Key Content                                                      |
 | ------------------------------------------------------------------ | ------------------- | ---------------------------------------------------------------- |
-| **[MULTI_TENANT_ARCHITECTURE.md](./MULTI_TENANT_ARCHITECTURE.md)** | Architecture design | ERD, table schemas, helper functions, design rationale           |
-| **[PERMISSION_MATRIX.md](./PERMISSION_MATRIX.md)**                 | Access control      | Complete permission matrix for all 6 roles across all features   |
-| **[NAVIGATION_STRUCTURE.md](./NAVIGATION_STRUCTURE.md)**           | UX design           | Household switcher, role-aware dashboards, navigation patterns   |
-| **[SCALABILITY_NOTES.md](./SCALABILITY_NOTES.md)**                 | Performance         | Database optimization, caching, partitioning, horizontal scaling |
-| **[MIGRATION_STRATEGY.md](./MIGRATION_STRATEGY.md)**               | Migration plan      | Step-by-step migration, backward compatibility, rollback         |
-| **[IMPLEMENTATION_GUIDE.md](./IMPLEMENTATION_GUIDE.md)**           | How-to guide        | Practical implementation steps, code examples, troubleshooting   |
+| **[MULTI_TENANT_architecture.md](./MULTI_TENANT_architecture.md)** | Architecture design | ERD, table schemas, helper functions, design rationale           |
+| **[permissionmatrix.md](./permissionmatrix.md)**                 | Access control      | Complete permission matrix for all 6 roles across all features   |
+| **[navigationstructure.md](./navigationstructure.md)**           | UX design           | Household switcher, role-aware dashboards, navigation patterns   |
+| **[scalabilitynotes.md](./scalabilitynotes.md)**                 | Performance         | Database optimization, caching, partitioning, horizontal scaling |
+| **[migrationstrategy.md](./migrationstrategy.md)**               | Migration plan      | Step-by-step migration, backward compatibility, rollback         |
+| **[implementationguide.md](./implementationguide.md)**           | How-to guide        | Practical implementation steps, code examples, troubleshooting   |
 
 ---
 
@@ -86,7 +86,7 @@ Public (0)    - Anonymous, public wishlists only
 - **Activity Logs**: All household members can view
 - **Public Wishlists**: Anyone with link can view and reserve items
 
-See [PERMISSION_MATRIX.md](./PERMISSION_MATRIX.md) for complete matrix.
+See [permissionmatrix.md](./permissionmatrix.md) for complete matrix.
 
 ---
 
@@ -145,7 +145,7 @@ Need to create:
 - `InvitationRepository` - Invitation workflow
 - `ActivityLogRepository` - Activity feed
 
-Templates available in [IMPLEMENTATION_GUIDE.md](./IMPLEMENTATION_GUIDE.md).
+Templates available in [implementationguide.md](./implementationguide.md).
 
 ### 3. New Stores (📝 Templates Provided)
 
@@ -197,7 +197,7 @@ Different users see different dashboards based on their role:
 - **Child**: Simplified view, shopping lists, own wishlist
 - **Viewer**: Read-only view, cannot create
 
-See [NAVIGATION_STRUCTURE.md](./NAVIGATION_STRUCTURE.md) for mockups.
+See [navigationstructure.md](./navigationstructure.md) for mockups.
 
 ### Wishlist Visibility
 
@@ -233,7 +233,7 @@ Users can set wishlist visibility:
 2. **10K-100K households**: Add read replicas
 3. **100K+ households**: Database sharding by household_id
 
-See [SCALABILITY_NOTES.md](./SCALABILITY_NOTES.md) for details.
+See [scalabilitynotes.md](./scalabilitynotes.md) for details.
 
 ---
 
@@ -462,6 +462,6 @@ This redesign provides a **solid foundation for scaling** the Family Planning ap
 
 ---
 
-**Questions?** See [IMPLEMENTATION_GUIDE.md](./IMPLEMENTATION_GUIDE.md) for detailed steps or reach out to the team lead.
+**Questions?** See [implementationguide.md](./implementationguide.md) for detailed steps or reach out to the team lead.
 
 **Ready to begin?** Start with Phase 1: Database Migration in staging! 🎉

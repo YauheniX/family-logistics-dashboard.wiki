@@ -10,9 +10,9 @@
 
 | Document                                                                                     | Purpose                       | Size  |
 | -------------------------------------------------------------------------------------------- | ----------------------------- | ----- |
-| **[COMPREHENSIVE_ANALYSIS_AND_4PR_ROADMAP.md](./COMPREHENSIVE_ANALYSIS_AND_4PR_ROADMAP.md)** | Complete analysis + 4-PR plan | 47 KB |
-| **[ERD_GAMIFICATION_UPDATE.md](./ERD_GAMIFICATION_UPDATE.md)**                               | Entity relationship diagrams  | 16 KB |
-| **[SQL_MIGRATION_SNIPPETS.md](./SQL_MIGRATION_SNIPPETS.md)**                                 | Production SQL scripts        | 36 KB |
+| **[comprehensiveanalysisand4prroadmap.md](./comprehensiveanalysisand4prroadmap.md)** | Complete analysis + 4-PR plan | 47 KB |
+| **[erdgamificationupdate.md](./erdgamificationupdate.md)**                               | Entity relationship diagrams  | 16 KB |
+| **[sqlmigrationsnippets.md](./sqlmigrationsnippets.md)**                                 | Production SQL scripts        | 36 KB |
 
 ---
 
@@ -335,9 +335,9 @@ After completing all 4 PRs:
 
 ### Prerequisites
 
-1. Review `COMPREHENSIVE_ANALYSIS_AND_4PR_ROADMAP.md`
-2. Review `ERD_GAMIFICATION_UPDATE.md` for database structure
-3. Have `SQL_MIGRATION_SNIPPETS.md` ready for migrations
+1. Review `comprehensiveanalysisand4prroadmap.md`
+2. Review `erdgamificationupdate.md` for database structure
+3. Have `sqlmigrationsnippets.md` ready for migrations
 
 ### Implementation Order
 
@@ -358,20 +358,20 @@ After completing all 4 PRs:
 
 For complete details, see:
 
-1. **[COMPREHENSIVE_ANALYSIS_AND_4PR_ROADMAP.md](./COMPREHENSIVE_ANALYSIS_AND_4PR_ROADMAP.md)**
+1. **[comprehensiveanalysisand4prroadmap.md](./comprehensiveanalysisand4prroadmap.md)**
    - Full current state analysis
    - Detailed gap analysis
    - Complete PR specifications
    - UX flows and user stories
    - Testing requirements
 
-2. **[ERD_GAMIFICATION_UPDATE.md](./ERD_GAMIFICATION_UPDATE.md)**
+2. **[erdgamificationupdate.md](./erdgamificationupdate.md)**
    - Entity relationship diagrams
    - Table relationships
    - JSONB schema examples
    - Index and constraint details
 
-3. **[SQL_MIGRATION_SNIPPETS.md](./SQL_MIGRATION_SNIPPETS.md)**
+3. **[sqlmigrationsnippets.md](./sqlmigrationsnippets.md)**
    - Ready-to-run migration scripts
    - RLS policies
    - Helper functions
