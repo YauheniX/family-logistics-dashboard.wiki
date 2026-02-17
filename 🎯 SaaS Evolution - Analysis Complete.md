@@ -20,7 +20,7 @@ This analysis provides a complete roadmap to evolve the Family Logistics Dashboa
 
 Four comprehensive documents totaling **3,527 lines** and **124 KB**:
 
-### 1. [comprehensiveanalysisand4prroadmap.md](./comprehensiveanalysisand4prroadmap.md)
+### 1. [🎯 Comprehensive Analysis & 4-PR Roadmap.md](./🎯 Comprehensive Analysis & 4-PR Roadmap.md)
 
 **Size**: 48 KB | **Lines**: 1,496
 
@@ -32,7 +32,7 @@ Complete analysis including:
 - ✅ ERD updates, RLS policies, permission matrices
 - ✅ UX flows, migration strategy, production checklist
 
-### 2. [erdgamificationupdate.md](./erdgamificationupdate.md)
+### 2. [Entity Relationship Diagram - Gamification Update.md](./Entity Relationship Diagram - Gamification Update.md)
 
 **Size**: 24 KB | **Lines**: 442
 
@@ -44,7 +44,7 @@ Entity relationship diagrams including:
 - ✅ Foreign key and constraint details
 - ✅ Index optimization strategy
 
-### 3. [sqlmigrationsnippets.md](./sqlmigrationsnippets.md)
+### 3. [SQL Migration Snippets - 4-PR Implementation.md](./SQL Migration Snippets - 4-PR Implementation.md)
 
 **Size**: 40 KB | **Lines**: 1,214
 
@@ -56,7 +56,7 @@ Production-ready SQL scripts:
 - ✅ Complete RLS policies
 - ✅ Rollback scripts
 
-### 4. [analysisquickreference.md](./analysisquickreference.md)
+### 4. [📋 Analysis & Roadmap Quick Reference.md](./📋 Analysis & Roadmap Quick Reference.md)
 
 **Size**: 12 KB | **Lines**: 375
 
@@ -262,24 +262,24 @@ After implementing all 4 PRs:
 1. **Read the comprehensive roadmap**:
 
    ```bash
-   open comprehensiveanalysisand4prroadmap.md
+   open 🎯 Comprehensive Analysis & 4-PR Roadmap.md
    ```
 
 2. **Review database schema**:
 
    ```bash
-   open erdgamificationupdate.md
+   open Entity Relationship Diagram - Gamification Update.md
    ```
 
 3. **Get SQL migrations**:
 
    ```bash
-   open sqlmigrationsnippets.md
+   open SQL Migration Snippets - 4-PR Implementation.md
    ```
 
 4. **Quick reference**:
    ```bash
-   open analysisquickreference.md
+   open 📋 Analysis & Roadmap Quick Reference.md
    ```
 
 ### Implementation Order
@@ -300,16 +300,16 @@ After implementing all 4 PRs:
 
 ```
 
-├── comprehensiveanalysisand4prroadmap.md  ← Start here
+├── 🎯 Comprehensive Analysis & 4-PR Roadmap.md  ← Start here
 │   └── Complete analysis, gap assessment, 4-PR plan
 │
-├── erdgamificationupdate.md                 ← Database design
+├── Entity Relationship Diagram - Gamification Update.md                 ← Database design
 │   └── Entity diagrams, relationships, schemas
 │
-├── sqlmigrationsnippets.md                  ← Implementation SQL
+├── SQL Migration Snippets - 4-PR Implementation.md                  ← Implementation SQL
 │   └── 6 migrations, RLS policies, functions
 │
-└── analysisquickreference.md                ← Quick lookup
+└── 📋 Analysis & Roadmap Quick Reference.md                ← Quick lookup
     └── Summary, timeline, permission matrix
 ```
 

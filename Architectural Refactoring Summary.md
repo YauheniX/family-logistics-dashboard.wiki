@@ -145,7 +145,7 @@ README.md            # Updated with new architecture info
 ```
 
 ├── architecture.md                      # Architecture guide
-├── migrationguide.md                   # Migration examples
+├── Migration Guide Using the New Architecture.md                   # Migration examples
 └── (existing docs preserved)
 
 supabase/migrations/

@@ -37,7 +37,7 @@ Successfully implemented a complete UX design for managing child profiles withou
 
 ### 3. Documentation (1 file)
 
-- ✅ `childprofileuxdesign.md` (14 KB)
+- ✅ `Child Profile Management UX Design.md` (14 KB)
   - Complete UX design specification
   - Component architecture
   - Color system and design tokens
@@ -272,7 +272,7 @@ Viewer  → Read-only (grandparent)
 
 ### Primary Documentation
 
-- `childprofileuxdesign.md` - Complete UX specification
+- `Child Profile Management UX Design.md` - Complete UX specification
 
 ### Code Documentation
 

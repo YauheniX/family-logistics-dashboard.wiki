@@ -8,13 +8,13 @@ The project documentation has been moved from the lengthy README.md (644 lines) 
 
 ### Wiki Files
 
-1. **[home.md](wiki/home.md)** - 195 lines
+1. **[Home.md](wiki/Home.md)** - 195 lines
    - Quick start guide
    - Project overview
    - Installation instructions
    - Navigation to other Wiki pages
 
-2. **[Architecture.md](wiki/Architecture.md)** - 649 lines
+2. **[architecture.md](Architecture Documentation.md)** - 649 lines
    - Clean architecture overview
    - Feature-based structure
    - Design patterns (Repository, Service, Singleton)
@@ -188,11 +188,11 @@ The new **Developer-Guides.md** consolidates key technical information from the 
 
 **Content Integrated:**
 
-- **errorhandling.md** → Developer-Guides.md (Error Handling section)
-- **toastguide.md** → Developer-Guides.md (Toast Notifications section)
-- **useasynchandlerguide.md** → Developer-Guides.md (Async Handler section)
-- **migrationguide.md** → Developer-Guides.md (Migration Guide section)
-- **architecture.md** → Already covered in wiki/Architecture.md
+- **Centralized Error Handling Documentation.md** → Developer-Guides.md (Error Handling section)
+- **Toast Notification System - Visual Guide.md** → Developer-Guides.md (Toast Notifications section)
+- **useAsyncHandler Composable - Complete Guide.md** → Developer-Guides.md (Async Handler section)
+- **Migration Guide Using the New Architecture.md** → Developer-Guides.md (Migration Guide section)
+- **architecture.md** → Already covered in wiki/Architecture Documentation.md
 - **setup.md** → Already covered in wiki/home.md and wiki/Authentication.md
 
 **Preserved in  folder:**

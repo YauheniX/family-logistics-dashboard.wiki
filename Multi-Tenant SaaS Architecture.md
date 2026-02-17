@@ -744,7 +744,7 @@ create trigger shopping_list_activity_log
 
 ## 8. Migration Path from Current Schema
 
-The migration is designed to be **zero-downtime** and **backwards-compatible**. See [migration strategy documentation](./migrationstrategy.md) for details.
+The migration is designed to be **zero-downtime** and **backwards-compatible**. See [migration strategy documentation](./Migration Strategy - From Families to Households.md) for details.
 
 Key points:
 

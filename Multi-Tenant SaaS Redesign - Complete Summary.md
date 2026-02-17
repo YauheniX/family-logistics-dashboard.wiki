@@ -17,12 +17,12 @@ This redesign transforms the Family Planning app from a simple family-based appl
 
 | Document                                                           | Purpose             | Key Content                                                      |
 | ------------------------------------------------------------------ | ------------------- | ---------------------------------------------------------------- |
-| **[MULTI_TENANT_architecture.md](./MULTI_TENANT_architecture.md)** | Architecture design | ERD, table schemas, helper functions, design rationale           |
-| **[permissionmatrix.md](./permissionmatrix.md)**                 | Access control      | Complete permission matrix for all 6 roles across all features   |
-| **[navigationstructure.md](./navigationstructure.md)**           | UX design           | Household switcher, role-aware dashboards, navigation patterns   |
-| **[scalabilitynotes.md](./scalabilitynotes.md)**                 | Performance         | Database optimization, caching, partitioning, horizontal scaling |
-| **[migrationstrategy.md](./migrationstrategy.md)**               | Migration plan      | Step-by-step migration, backward compatibility, rollback         |
-| **[implementationguide.md](./implementationguide.md)**           | How-to guide        | Practical implementation steps, code examples, troubleshooting   |
+| **[Multi-Tenant SaaS Architecture.md](./Multi-Tenant SaaS Architecture.md)** | Architecture design | ERD, table schemas, helper functions, design rationale           |
+| **[Permission Matrix - Role-Based Access Control.md](./Permission Matrix - Role-Based Access Control.md)**                 | Access control      | Complete permission matrix for all 6 roles across all features   |
+| **[Navigation Structure - Multi-Tenant UX.md](./Navigation Structure - Multi-Tenant UX.md)**           | UX design           | Household switcher, role-aware dashboards, navigation patterns   |
+| **[Scalability & Performance Considerations.md](./Scalability & Performance Considerations.md)**                 | Performance         | Database optimization, caching, partitioning, horizontal scaling |
+| **[Migration Strategy - From Families to Households.md](./Migration Strategy - From Families to Households.md)**               | Migration plan      | Step-by-step migration, backward compatibility, rollback         |
+| **[Implementation Guide - Multi-Tenant SaaS Redesign.md](./Implementation Guide - Multi-Tenant SaaS Redesign.md)**           | How-to guide        | Practical implementation steps, code examples, troubleshooting   |
 
 ---
 
@@ -86,7 +86,7 @@ Public (0)    - Anonymous, public wishlists only
 - **Activity Logs**: All household members can view
 - **Public Wishlists**: Anyone with link can view and reserve items
 
-See [permissionmatrix.md](./permissionmatrix.md) for complete matrix.
+See [Permission Matrix - Role-Based Access Control.md](./Permission Matrix - Role-Based Access Control.md) for complete matrix.
 
 ---
 
@@ -145,7 +145,7 @@ Need to create:
 - `InvitationRepository` - Invitation workflow
 - `ActivityLogRepository` - Activity feed
 
-Templates available in [implementationguide.md](./implementationguide.md).
+Templates available in [Implementation Guide - Multi-Tenant SaaS Redesign.md](./Implementation Guide - Multi-Tenant SaaS Redesign.md).
 
 ### 3. New Stores (📝 Templates Provided)
 
@@ -197,7 +197,7 @@ Different users see different dashboards based on their role:
 - **Child**: Simplified view, shopping lists, own wishlist
 - **Viewer**: Read-only view, cannot create
 
-See [navigationstructure.md](./navigationstructure.md) for mockups.
+See [Navigation Structure - Multi-Tenant UX.md](./Navigation Structure - Multi-Tenant UX.md) for mockups.
 
 ### Wishlist Visibility
 
@@ -233,7 +233,7 @@ Users can set wishlist visibility:
 2. **10K-100K households**: Add read replicas
 3. **100K+ households**: Database sharding by household_id
 
-See [scalabilitynotes.md](./scalabilitynotes.md) for details.
+See [Scalability & Performance Considerations.md](./Scalability & Performance Considerations.md) for details.
 
 ---
 
@@ -462,6 +462,6 @@ This redesign provides a **solid foundation for scaling** the Family Planning ap
 
 ---
 
-**Questions?** See [implementationguide.md](./implementationguide.md) for detailed steps or reach out to the team lead.
+**Questions?** See [Implementation Guide - Multi-Tenant SaaS Redesign.md](./Implementation Guide - Multi-Tenant SaaS Redesign.md) for detailed steps or reach out to the team lead.
 
 **Ready to begin?** Start with Phase 1: Database Migration in staging! 🎉
