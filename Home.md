@@ -1,397 +1,252 @@
-# 🏠 Family Logistics Dashboard — Localhost Setup Guide
+# 🏠 Family Shopping & Wishlist Planner - User Guide
 
-A step-by-step guide to run the **Family Logistics Dashboard** on your local machine.
-This application is a private family travel planner that lets you organize trips, packing lists, documents, budgets, and timelines in one secure place.
-
----
-
-## Table of Contents
-
-- [Prerequisites](#prerequisites)
-- [1. Clone the Repository](#1-clone-the-repository)
-- [2. Install Dependencies](#2-install-dependencies)
-- [3. Set Up Supabase](#3-set-up-supabase)
-  - [3a. Create a Supabase Project](#3a-create-a-supabase-project)
-  - [3b. Run the Database Schema](#3b-run-the-database-schema)
-  - [3c. Create the Storage Bucket](#3c-create-the-storage-bucket)
-- [4. Configure Environment Variables](#4-configure-environment-variables)
-- [5. Start the Development Server](#5-start-the-development-server)
-- [6. Create an Account and Log In](#6-create-an-account-and-log-in)
-- [7. Available Scripts](#7-available-scripts)
-- [Travel Features Overview](#travel-features-overview)
-  - [Trips](#-trips)
-  - [Packing Lists](#-packing-lists)
-  - [Documents](#-documents)
-  - [Budget](#-budget)
-  - [Timeline](#-timeline)
-- [Project Structure](#project-structure)
-- [Architecture Overview](#architecture-overview)
-- [Troubleshooting](#troubleshooting)
+Welcome to the **Family Shopping & Wishlist Planner**! This guide will help you get started and make the most of the app.
 
 ---
 
-## Prerequisites
+## 📖 What Is This App?
 
-Make sure the following are installed on your system:
+The Family Shopping & Wishlist Planner helps you organize your household's shopping and gift planning:
 
-| Tool        | Minimum Version    | Check command   |
-| ----------- | ------------------ | --------------- |
-| **Node.js** | 18.x or later      | `node -v`       |
-| **npm**     | 9.x or later       | `npm -v`        |
-| **Git**     | any recent version | `git --version` |
-
-> **Windows note:** Use the **64-bit (x64)** Node.js installer. Supabase CLI does not support 32-bit Node (`ia32`) on Windows.
-
-You will also need a free **Supabase** account — sign up at [https://supabase.com](https://supabase.com).
+- **🛒 Shared Shopping Lists** - Collaborate with your household on grocery lists and shopping trips
+- **🎁 Personal Wishlists** - Create wishlists that anyone can view and reserve items from
+- **👨‍👩‍👧‍👦 Household Management** - Invite family members and manage who can do what
+- **🌐 Public Sharing** - Share wishlists with friends and family via a simple link (no login required)
 
 ---
 
-## 1. Clone the Repository
+## 🚀 Getting Started
 
-```bash
-git clone https://github.com/YauheniX/family-logistics-dashboard.git
-cd family-logistics-dashboard
-```
+### 1. Create Your Account
 
----
+1. Visit the app homepage
+2. Click **Sign Up** or **Sign In with Google**
+3. Complete your profile with a display name and optional avatar
 
-## 2. Install Dependencies
+### 2. Create or Join a Household
 
-```bash
-npm install
-```
+**Creating a New Household:**
 
-This installs:
+1. After signing in, you'll be prompted to create a household
+2. Enter your household name (e.g., "Smith Family")
+3. Click **Create Household**
+4. You'll automatically become the household **Owner**
 
-- **Vue 3** — UI framework (Composition API)
-- **Vite** — development server and build tool
-- **Pinia** — state management
-- **Vue Router** — client-side routing
-- **@supabase/supabase-js** — Supabase client SDK
-- **TailwindCSS** — utility-first CSS framework
-- **TypeScript** — type safety
-- **ESLint & Prettier** — code quality tools
+**Joining an Existing Household:**
 
----
+1. Ask a household Owner or Admin to invite you by email
+2. Check your email for the invitation
+3. Click the invitation link and accept
+4. You'll be added to the household
 
-## 3. Set Up Supabase
+### 3. Explore the Dashboard
 
-The app uses [Supabase](https://supabase.com) as its backend for authentication, database (PostgreSQL), and file storage.
+Once you're in a household, you'll see:
 
-### 3a. Create a Supabase Project
-
-1. Go to [https://supabase.com](https://supabase.com) and sign in (or create a free account).
-2. Click **New Project**.
-3. Choose an organization, enter a project name (e.g., `family-logistics`), set a database password, and select a region close to you.
-4. Wait for the project to finish provisioning.
-5. Once ready, go to **Settings → API** and copy:
-   - **Project URL** (e.g., `https://xyzcompany.supabase.co`)
-   - **anon public** key (under "Project API keys")
-
-### 3b. Run the Database Schema
-
-1. In the Supabase dashboard, go to **SQL Editor**.
-2. Click **New query**.
-3. Copy the entire contents of [`supabase/schema.sql`](../supabase/schema.sql) from this repository and paste it into the editor.
-4. Click **Run** (or press `Ctrl+Enter` / `Cmd+Enter`).
-
-This creates the following tables with Row Level Security (RLS) enabled:
-
-| Table             | Purpose                                          |
-| ----------------- | ------------------------------------------------ |
-| `trips`           | Core trip data — name, dates, status, owner      |
-| `packing_items`   | Per-trip packing checklist with categories       |
-| `documents`       | File metadata (title, description, storage URL)  |
-| `budget_entries`  | Expense tracking with category, amount, currency |
-| `timeline_events` | Trip milestones with date/time and notes         |
-
-All tables have RLS policies so each user can only access their own data.
-
-### 3c. Create the Storage Bucket
-
-The schema script automatically creates a `documents` storage bucket. If it doesn't appear:
-
-1. In the Supabase dashboard, go to **Storage**.
-2. Click **New bucket**.
-3. Name it `documents` and enable **Public bucket** (the app retrieves public URLs for uploads).
+- **Active Shopping Lists** - Current lists with items to buy
+- **Your Wishlists** - Personal wishlists you've created
+- **Household Members** - Who's in your household
+- **Quick Stats** - Items to buy, reserved wishlist items, and more
 
 ---
 
-## 4. Configure Environment Variables
+## 🛒 Using Shopping Lists
 
-1. Copy the example environment file:
+Shopping lists are shared with everyone in your household.
 
-   ```bash
-   cp env.example .env
-   ```
+### Creating a Shopping List
 
-2. Open `.env` and fill in the values from your Supabase project:
+1. Go to **Shopping Lists** in the navigation
+2. Click **+ New Shopping List**
+3. Enter a name (e.g., "Weekly Groceries", "Target Run")
+4. Optionally add a description
+5. Click **Create**
 
-   ```env
-   VITE_SUPABASE_URL=https://your-project-id.supabase.co
-   VITE_SUPABASE_ANON_KEY=your_anon_public_key
-   VITE_SUPABASE_STORAGE_BUCKET=documents
-   ```
+### Adding Items to a Shopping List
 
-   | Variable                       | Description                                                            |
-   | ------------------------------ | ---------------------------------------------------------------------- |
-   | `VITE_SUPABASE_URL`            | Your Supabase project URL (from Settings → API)                        |
-   | `VITE_SUPABASE_ANON_KEY`       | Your anon/public API key (from Settings → API)                         |
-   | `VITE_SUPABASE_STORAGE_BUCKET` | Name of the storage bucket for document uploads (default: `documents`) |
+1. Open a shopping list
+2. Click **+ Add Item**
+3. Enter the item details:
+   - **Name** - What you need (e.g., "Milk")
+   - **Quantity** - How many (optional)
+   - **Category** - Organize by section (optional)
+   - **Notes** - Any special details (optional)
+4. Click **Add**
 
-> **Note:** The `.env` file is git-ignored. Never commit real credentials to version control.
+### Shopping Together
 
-### 4b. Enable in-app issue reporting (optional)
+- **Mark Items as Purchased** - Check the box next to an item when you buy it
+- **See Who Bought What** - The app tracks who purchased each item
+- **Filter Items** - View only items you need to buy, or see everything
+- **Real-time Updates** - Changes sync automatically for all household members
 
-The app can create GitHub issues via a **Supabase Edge Function** so the GitHub token is never exposed to the browser.
+### Managing Shopping Lists
 
-1. Deploy the function:
-
-   ```bash
-   npx supabase functions deploy report-issue
-   ```
-
-2. Set function secrets (server-side only):
-
-   ```bash
-   npx supabase secrets set GITHUB_TOKEN=... GITHUB_OWNER=... GITHUB_REPO=...
-   ```
-
-The UI button is available when running with Supabase enabled (not in mock backend mode).
+- **Edit List Details** - Change the name or description
+- **Archive List** - Move completed lists to archive
+- **Delete List** - Remove lists you no longer need (Owner/Admin only)
 
 ---
 
-## 5. Start the Development Server
+## 🎁 Using Wishlists
 
-```bash
-npm run dev
-```
+Wishlists are personal to you, but can be shared publicly for birthdays, holidays, and special occasions.
 
-The Vite dev server starts and outputs a local URL (default: [http://localhost:5173](http://localhost:5173)).
+### Creating a Wishlist
 
-Open the URL in your browser.
+1. Go to **Wishlists** in the navigation
+2. Click **+ New Wishlist**
+3. Enter wishlist details:
+   - **Title** - What's the occasion? (e.g., "Sarah's Birthday 2026")
+   - **Description** - Optional context
+   - **Public** - Toggle on to make it shareable
+4. Click **Create**
 
----
+### Adding Items to Your Wishlist
 
-## 6. Create an Account and Log In
+1. Open your wishlist
+2. Click **+ Add Item**
+3. Fill in item details:
+   - **Name** - What you want
+   - **Description** - More details about the item
+   - **Price** - Estimated cost (optional)
+   - **Priority** - High, Medium, or Low
+   - **URL** - Link to the product (optional)
+   - **Image** - Add a picture (optional)
+4. Click **Add**
 
-1. On the first visit you are redirected to the **Login** page.
-2. Click **Create one** to go to the **Register** page.
-3. Enter an email and password, then click **Create account**.
-4. Once registered, you are taken to the **Dashboard** where you can start creating trips.
+### Sharing Your Wishlist
 
-> **Tip:** Supabase Auth may send a confirmation email depending on your project settings. To disable email confirmation for local development, go to **Authentication → Settings → Email Auth** in the Supabase dashboard and turn off "Enable email confirmations".
+1. Open the wishlist you want to share
+2. Toggle **Public** to ON
+3. Copy the **Share Link** 
+4. Send the link to friends and family via email, text, or social media
 
----
+**What visitors can do:**
 
-## 7. Available Scripts
+- View all items on your wishlist
+- See which items are available or already reserved
+- **Reserve items** - Mark an item as "I'll get this!" so no one else buys it
+- No login required! 🎉
 
-| Command           | Description                                       |
-| ----------------- | ------------------------------------------------- |
-| `npm run dev`     | Start the Vite development server with hot-reload |
-| `npm run build`   | Create an optimized production build in `dist/`   |
-| `npm run preview` | Preview the production build locally              |
-| `npm run lint`    | Run ESLint on `.ts` and `.vue` files              |
-| `npm run format`  | Auto-format all files with Prettier               |
+### Managing Reservations
 
----
+When someone reserves an item on your wishlist:
 
-## Travel Features Overview
-
-### 🧳 Trips
-
-The central entity of the application. Each trip contains:
-
-- **Name** — e.g., "Spain family adventure"
-- **Start / End dates**
-- **Status** — `planning` → `booked` → `ready` → `done`
-
-**Routes:**
-
-| Page        | Path              | Description                                              |
-| ----------- | ----------------- | -------------------------------------------------------- |
-| Dashboard   | `/`               | Lists all your trips with summary stats                  |
-| New Trip    | `/trips/new`      | Form to create a trip                                    |
-| Trip Detail | `/trips/:id`      | Full trip view with packing, documents, budget, timeline |
-| Edit Trip   | `/trips/:id/edit` | Edit an existing trip                                    |
-
-From the dashboard you can **view**, **edit**, **duplicate**, or **delete** any trip.
-
-### 🧺 Packing Lists
-
-Each trip has its own packing list. You can:
-
-- Add items with a title and category (`adult`, `kid`, `baby`, `roadtrip`, `custom`)
-- Check/uncheck items as you pack
-- Track packing progress
-
-### 📄 Documents
-
-Upload and manage travel documents per trip:
-
-- Booking confirmations, insurance papers, tickets, etc.
-- Files are stored in Supabase Storage under the `documents` bucket
-- Each document has a title, optional description, and a file URL
-
-### 💰 Budget
-
-Track trip expenses:
-
-- Add entries with a category (e.g., "Flights", "Hotel"), amount, and currency
-- The dashboard shows total budget across all trips
-- Per-trip budget view shows itemized expenses
-
-### 📅 Timeline
-
-Record important trip milestones:
-
-- Events like check-in, departure, excursions, or return
-- Each event has a title, date/time, and optional notes
-- Events are sorted chronologically
+- You'll see it marked as "Reserved" (but won't see *who* reserved it - that's a surprise!)
+- The item stays on your list but shows as unavailable to others
+- You can unreserve items if plans change
 
 ---
 
-## Project Structure
+## 👥 Household Management
 
-```
-family-logistics-dashboard/
-├──                         # Documentation
-│   └── SETUP.md                 # This file
-├── src/
-│   ├── App.vue                  # Root component (layout shell)
-│   ├── main.ts                  # App entry point
-│   ├── components/
-│   │   ├── layout/
-│   │   │   └── SidebarNav.vue   # Sidebar navigation
-│   │   ├── shared/
-│   │   │   ├── EmptyState.vue   # Empty-state placeholder
-│   │   │   └── LoadingState.vue # Loading spinner
-│   │   └── trips/
-│   │       └── TripCard.vue     # Trip card for the dashboard grid
-│   ├── composables/
-│   │   └── useAsyncState.ts     # Reusable async state helper
-│   ├── router/
-│   │   └── index.ts             # Vue Router config + auth guards
-│   ├── services/
-│   │   ├── supabaseClient.ts    # Supabase client initialization
-│   │   ├── tripService.ts       # CRUD operations for trips & related data
-│   │   └── storageService.ts    # File upload to Supabase Storage
-│   ├── stores/
-│   │   ├── auth.ts              # Pinia auth store (login, register, logout)
-│   │   └── trips.ts             # Pinia trips store (trips, packing, docs, budget, timeline)
-│   ├── styles/
-│   │   └── main.css             # Global styles + TailwindCSS directives
-│   ├── types/
-│   │   └── entities.ts          # TypeScript interfaces (Trip, PackingItem, etc.)
-│   └── views/
-│       ├── DashboardView.vue    # Trip list with summary stats
-│       ├── TripDetailView.vue   # Trip detail with packing, docs, budget, timeline
-│       ├── TripFormView.vue     # Create / edit trip form
-│       └── auth/
-│           ├── LoginView.vue    # Sign-in page
-│           └── RegisterView.vue # Registration page
-├── supabase/
-│   └── schema.sql               # Database schema + RLS policies
-├── env.example                  # Environment variable template
-├── package.json                 # Dependencies and scripts
-├── tailwind.config.cjs          # TailwindCSS configuration
-├── postcss.config.cjs           # PostCSS configuration
-├── tsconfig.json                # TypeScript configuration
-├── vite.config.ts               # Vite build configuration
-├── .eslintrc.cjs                # ESLint configuration
-└── .prettierrc                  # Prettier configuration
-```
+### Understanding Roles
+
+Your household has different roles with different permissions:
+
+| Role       | What They Can Do                                               |
+| ---------- | -------------------------------------------------------------- |
+| **Owner**  | Complete control - manage members, delete household            |
+| **Admin**  | Manage members and all household content                       |
+| **Member** | Create and manage shopping lists and wishlists                 |
+| **Child**  | Limited access, cannot invite others                           |
+| **Viewer** | Read-only access to household content                          |
+
+### Inviting New Members
+
+*Owner and Admin only*
+
+1. Go to **Settings** or **Household Members**
+2. Click **Invite Member**
+3. Enter their email address
+4. Select their role (Member, Child, or Viewer)
+5. Click **Send Invitation**
+6. They'll receive an email invitation to join
+
+### Managing Members
+
+*Owner and Admin only*
+
+- **Change Member Roles** - Promote or adjust permissions
+- **Remove Members** - Remove someone from the household
+- **View Member Activity** - See who created which lists
+
+**Note:** The Owner cannot be removed and there can only be one Owner. To change ownership, the current Owner must transfer it to another member first.
 
 ---
 
-## Architecture Overview
+## 💡 Tips & Best Practices
 
-```
-┌──────────────────────────────────────────────────┐
-│                    Browser                       │
-│  ┌─────────────┐  ┌──────────┐  ┌────────────┐  │
-│  │  Vue Router  │  │  Pinia   │  │ Components │  │
-│  │  (Guards)    │  │  Stores  │  │  & Views   │  │
-│  └──────┬──────┘  └────┬─────┘  └─────┬──────┘  │
-│         │              │              │          │
-│         └──────────┬───┘──────────────┘          │
-│                    │                             │
-│            ┌───────▼────────┐                    │
-│            │  Service Layer │                    │
-│            │ (tripService,  │                    │
-│            │  storageService│                    │
-│            │  supabaseClient│                    │
-│            └───────┬────────┘                    │
-└────────────────────┼─────────────────────────────┘
-                     │ HTTPS
-          ┌──────────▼──────────┐
-          │      Supabase       │
-          │  ┌───────────────┐  │
-          │  │  Auth          │  │
-          │  │  PostgreSQL DB │  │
-          │  │  Storage       │  │
-          │  └───────────────┘  │
-          └─────────────────────┘
-```
+### Shopping Lists
 
-**Data flow:**
+- **Use Categories** - Organize items by store section (Produce, Dairy, Frozen, etc.)
+- **Add Notes** - Specify brands, sizes, or preferences
+- **Archive Regularly** - Keep your active lists clean by archiving completed ones
+- **Create Templates** - Make recurring lists for weekly groceries
 
-1. **Vue Router** guards check auth state before loading protected pages.
-2. **Views** dispatch actions to **Pinia stores**.
-3. **Stores** call the **service layer** (`tripService.ts`, `storageService.ts`).
-4. **Services** use the **Supabase JS client** to communicate with the Supabase backend over HTTPS.
-5. **Supabase** handles auth, runs queries against PostgreSQL (with RLS), and manages file storage.
+### Wishlists
+
+- **Add URLs** - Link directly to products so people know exactly what to get
+- **Set Priorities** - Help gift-givers know what's most important to you
+- **Include Prices** - Give people a sense of budget options
+- **Use Photos** - Visual wishlists are easier to browse
+- **Update Regularly** - Remove items you no longer want
+
+### Household Collaboration
+
+- **Communicate** - Use notes and descriptions to share context
+- **Assign Roles Wisely** - Give trusted family members Admin access
+- **Respect Privacy** - Wishlists are personal until made public
+- **Stay Organized** - Delete old lists and keep things tidy
 
 ---
 
-## Troubleshooting
+## ❓ Frequently Asked Questions
 
-### `Missing Supabase environment variables`
+### Can I be in multiple households?
 
-The app throws this error at startup if `VITE_SUPABASE_URL` or `VITE_SUPABASE_ANON_KEY` are not set.
+Yes! You can create or join multiple households and switch between them.
 
-**Fix:** Make sure you created a `.env` file (see [step 4](#4-configure-environment-variables)) and that both values are filled in.
+### Do I need an account to view a wishlist?
 
-### `npm run dev` fails or nothing loads
+No! Public wishlists can be viewed and reserved by anyone with the share link - no account needed.
 
-- Ensure you ran `npm install` first.
-- Check you are using Node.js 18 or later (`node -v`).
-- Check terminal output for port conflicts — Vite defaults to port 5173. If that port is in use, Vite automatically picks the next available port.
+### Can I see who reserved items on my wishlist?
 
-### `'supabase' is not recognized` during local setup
+No - reservations are anonymous to preserve the element of surprise! You'll only see that an item is reserved.
 
-- Run `node -p "process.arch"`.
-- If it returns `ia32`, reinstall **64-bit (x64)** Node.js and reopen your terminal.
-- Run `npm.cmd rebuild supabase` in the project root to regenerate the local Supabase launcher.
-- Verify the CLI with `npx.cmd supabase --version`.
-- Re-run the local setup task after reinstalling Node.
+### What happens if I leave a household?
 
-### Cannot register or log in
+- You'll lose access to that household's shopping lists
+- Your personal wishlists stay with you
+- If you're the Owner, you must transfer ownership first
 
-- Verify the Supabase URL and anon key in your `.env` are correct.
-- If you see "Email not confirmed" errors, disable email confirmation in the Supabase dashboard: **Authentication → Settings → Email Auth → Enable email confirmations** → turn off.
+### Can I recover a deleted shopping list?
 
-### Tables not found / RLS errors
+If the list was archived, you can restore it. If it was permanently deleted, it cannot be recovered.
 
-- Make sure you ran the full `supabase/schema.sql` in the Supabase SQL Editor.
-- Check that RLS is enabled on all tables (the schema script does this automatically).
+### How do I change my household name?
 
-### File uploads fail
+Owners and Admins can edit the household name from the Settings page.
 
-- Confirm the `documents` storage bucket exists in **Supabase → Storage**.
-- Ensure the storage policies from `schema.sql` were applied.
-- Check that `VITE_SUPABASE_STORAGE_BUCKET` in `.env` matches the bucket name (default: `documents`).
+### Can I make my wishlist private again after sharing it?
 
-### Build errors
+Yes! Toggle the **Public** setting to OFF and the share link will stop working.
 
-```bash
-npm run build
-```
+### What's the difference between shopping lists and wishlists?
 
-If you see TypeScript errors, run:
+- **Shopping Lists** are shared with your household for everyday needs
+- **Wishlists** are personal gift lists that can be shared externally
 
-```bash
-npm run lint
-```
+---
 
-to identify specific issues. The project uses strict TypeScript settings.
+## 🆘 Need Help?
+
+- **Check the Docs** - Visit the `/docs` folder in the repository
+- **Report Issues** - Use the GitHub Issues page
+- **Contact Support** - Reach out to the development team
+
+---
+
+**Happy Planning!** 🎉
